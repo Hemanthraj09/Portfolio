@@ -20,6 +20,7 @@ export const projects: Project[] = [
     id: 6,
     title: "RiskGuard",
     description: "Return-risk decisioning platform for e-commerce. Scores each order's calibrated return probability in real time, explains it with SHAP, and recommends verification at a cost-optimal threshold.",
+    image: "/projects/riskguard.jpg",
     tags: ["Python", "FastAPI", "LightGBM", "SHAP", "Next.js", "SQLite"],
     github: "https://github.com/Hemanthraj09/RiskGuard",
     highlight: "Built for the Razorpay AI Buildathon 2026 (Track 02): a working detector, verifier, or responder for one class of loss, judged on honest precision and recall from a held-out test set.",

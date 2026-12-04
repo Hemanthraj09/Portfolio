@@ -5,9 +5,13 @@ import Link from "next/link";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
 
+const FEATURED_PROJECT_IDS = [6, 9, 3]; // RiskGuard, Project HALO, Visual Document Q&A
+
 export default function Projects() {
-  // Show only top 3 featured projects on home page
-  const featuredProjects = projects.slice(0, 3);
+  // Show featured projects in explicit order on home page
+  const featuredProjects = FEATURED_PROJECT_IDS
+    .map((id) => projects.find((project) => project.id === id))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project));
 
   return (
     <section id="projects" className="relative overflow-hidden py-32">

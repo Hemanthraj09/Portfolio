@@ -1,9 +1,18 @@
 // Project data with full details for individual project pages
+export interface ProjectGalleryItem {
+  src: string;
+  caption: string;
+}
+
 export interface Project {
   id: number;
   title: string;
+  subtitle?: string;
   description: string;
   image?: string; // Optional: cards show the title's first letter when missing
+  architectureImage?: string;
+  gallery?: ProjectGalleryItem[];
+  galleryTitle?: string;
   tags: string[];
   github?: string;
   live?: string;
@@ -44,6 +53,78 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: 9,
+    title: "Project HALO",
+    subtitle: "Hazard and Life Observation",
+    description: "Hazard and Life Observation — dual-strap ESP32 & LoRa wearable system that tracks first-responder vitals, falls, toxic gas, and GPS in real time on a live command dashboard.",
+    image: "/projects/halo.jpg",
+    galleryTitle: "Hardware Prototype",
+    gallery: [
+      {
+        src: "/projects/halo-hardware-all.jpg",
+        caption: "Complete HALO hardware prototype — LoRa gateway (left), chest strap (center), and arm strap (right)"
+      },
+      {
+        src: "/projects/halo-chest-strap.jpg",
+        caption: "Chest strap — ESP32, NEO-6M GPS, MQ7 CO & MQ135 gas sensors, and 433 MHz LoRa RA-02"
+      },
+      {
+        src: "/projects/halo-arm-strap.jpg",
+        caption: "Arm strap — ESP32, MPU6050 IMU, BME280 environmental sensor, and tethered MAX30102 HR/SpO₂ sensor"
+      }
+    ],
+    tags: ["ESP32", "LoRa", "Python", "FastAPI", "React", "Firebase"],
+    github: "https://github.com/Hemanthraj09/Project-HALO",
+    highlight: "Patent Pending (Application in Process) — Custom dual-strap wearable IoT and LoRa telemetry architecture for real-time first-responder hazard and life observation.",
+    fullDescription: "Project HALO (Hazard and Life Observation) is an end-to-end wearable telemetry and command platform built to monitor first-responder teams in real time. Each responder wears two custom ESP32 straps — an arm strap measuring heart rate, SpO₂, ambient temperature, humidity, motion, and falls, and a chest strap measuring carbon monoxide, air quality, and GPS coordinates. The arm strap streams compact 60-byte binary packets to the chest strap over ESP-NOW every second (and immediately on a confirmed fall), and the chest strap merges the payload into a 62-byte 433 MHz LoRa packet transmitted to a USB command-post gateway.\n\nThe firmware is engineered for field fault tolerance: a custom 50 Hz band-pass beat detector with motion gating and quality scoring for MAX30102 HR/SpO₂, multi-stage fall confirmation with man-down stillness tracking, HDOP-weighted GPS filtering that cut stationary wander from ~11 m to ~2 m RMS, 3-minute cold-start gas warm-up suppression, and self-healing LoRa radio watchdogs with exponential backoff (1–30 s) that recover without rebooting. On the command PC, a FastAPI backend auto-detects the gateway serial port, computes heat index, heart-rate-estimated core temperature, physiological strain index (PSI), 15-minute CO time-weighted averages, and LoRa packet loss, and drives a P0 (MAYDAY) / P1 (WARNING) / P2 (NOMINAL) alert state machine.\n\nTelemetry, alert transitions, geo-tagged hazard zones, and per-minute and per-session summaries stream through Firebase Realtime Database to the HALO Command React dashboard. Commanders get live responder cards, an operational Leaflet map with hazard layers and smoothed trails, deep-dive vitals/environment/movement/device tabs, a filterable P0/P1 alert log, light/dark modes, and a dedicated Analytics view tracking HR zones, strain, heat, CO exposure, and HR recovery — alongside a multi-responder shift simulator for hardware-free testing.",
+    features: [
+      "Dual-strap ESP32 architecture: arm strap (MPU6050, BME280, MAX30102) over ESP-NOW to chest strap (NEO-6M GPS, MQ7, MQ135, LoRa RA-02)",
+      "Priority-adaptive 433 MHz LoRa binary telemetry (62-byte packets every 1 s on P0 MAYDAY, 2 s otherwise, with instant priority escalation)",
+      "Custom 50 Hz band-pass PPG beat detector with motion gating and multi-criteria fall detection (impact/free-fall + stillness + orientation change)",
+      "Self-healing communication layer with 2 s radio health checks, 1–30 s backoff re-init, automatic serial reconnection, and 20 s LINK LOST detection",
+      "Physiological and hazard engine computing heat index, estimated core temperature, PSI, 15-min CO TWA, and NIOSH/ACGIH/NWS-aligned P0/P1 alerts",
+      "HDOP-weighted stationary GPS averaging (cutting wander from ~11 m to ~2 m RMS) with accuracy rings, smoothed trails, and geo-tagged hazard zones",
+      "HALO Command React dashboard with live responder cards, Leaflet operational map, 5-tab responder deep-dive, filterable alert log, and light/dark themes",
+      "Dedicated Analytics view (HR zones, training load, strain, heat & CO exposure, HR recovery) and a 30-minute shift simulator for end-to-end testing"
+    ],
+    techDetails: [
+      "Hardware: 3× ESP32 Dev Modules, MPU6050 IMU, MAX30102 PPG, BME280, NEO-6M GPS, MQ7 (CO), MQ135 (AQ), LoRa RA-02 (433 MHz, SF9, 125 kHz), TP4056 + MT3608 Li-ion power",
+      "Firmware: C++ / Arduino-ESP32 with packed binary ESP-NOW (60 B) and LoRa (62 B) v2 packet protocols and TX-only radio power save",
+      "Backend: Python, FastAPI, Uvicorn, PySerial (auto-detected CP210x/CH340/FTDI gateway), and Firebase Admin SDK",
+      "Database: Firebase Realtime Database storing live state, readings, alert lifecycles, map hazards, and per-minute/per-session analytics",
+      "Frontend: React 18, Leaflet / React-Leaflet operational maps, Recharts telemetry & analytics charts, and Lucide icons",
+      "Testing: Built-in multi-responder HTTP /ingest shift simulator exercising every alert rule, hazard layer, and analytics chart"
+    ]
+  },
+  {
+    id: 3,
+    title: "Visual Document Q&A",
+    description: "RAG-powered document Q&A system with a local LLM and interactive topic graph. Upload PDFs or paste text to ask natural language questions with context-aware streamed responses.",
+    image: "/projects/document-qa.png",
+    tags: ["Python", "FastAPI", "Ollama", "ChromaDB", "RAG", "D3.js"],
+    github: "https://github.com/Hemanthraj09/Document-Q-A.git",
+    video: "/projects/videos/document-qa.mp4",
+    fullDescription: "A document Q&A system built on a fully local RAG pipeline. PDFs are parsed with PyMuPDF using font-size heading detection, chunked, embedded with all-MiniLM-L6-v2, and stored in ChromaDB. Questions retrieve the top-5 chunks and stream responses from Ollama phi3 via SSE.\n\nA Concept Importance Engine scores each term using TF-IDF frequency, distribution across document sections, heading weight, and PageRank over a co-occurrence graph — driving a D3.js topic graph rendered instantly. A background LLM pass handles entity normalization and deduplication, merging refined concepts into the graph without blocking the user.\n\nRuns fully locally. Not hosted publicly due to hardware requirements (RTX 4050, 6GB VRAM).",
+    features: [
+      "PDF upload with font-size heading detection (H1/H2/H3)",
+      "Streaming RAG chat via SSE with conversation history",
+      "Topic-aware retrieval re-ranking",
+      "D3.js force-directed topic graph with Core / Supporting / Minor tiers",
+      "4-signal composite importance score (TF-IDF, spread, heading, PageRank)",
+      "Async LLM entity normalization with fullscreen graph view",
+      "On-demand AI document summary"
+    ],
+    techDetails: [
+      "FastAPI + Uvicorn for REST API and SSE streaming",
+      "Ollama phi3 — local LLM, ~12 tok/s on RTX 4050 (6GB VRAM)",
+      "all-MiniLM-L6-v2 for embeddings, ChromaDB for vector search",
+      "scikit-learn TF-IDF + NetworkX PageRank on co-occurrence graph",
+      "PyMuPDF for PDF extraction and heading detection",
+      "D3.js for force-directed graph and bar chart",
+      "Vanilla HTML/CSS/JS frontend"
+    ]
+  },
+  {
     id: 5,
     title: "Tether",
     description: "Social accountability app for friend groups. Log daily work, keep streaks, compete on a live leaderboard, back logs with photo proof, and sync LeetCode solves automatically, all on Android.",
@@ -77,31 +158,57 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 3,
-    title: "Visual Document Q&A",
-    description: "RAG-powered document Q&A system with a local LLM and interactive topic graph. Upload PDFs or paste text to ask natural language questions with context-aware streamed responses.",
-    image: "/projects/document-qa.png",
-    tags: ["Python", "FastAPI", "Ollama", "ChromaDB", "RAG", "D3.js"],
-    github: "https://github.com/Hemanthraj09/Document-Q-A.git",
-    video: "/projects/videos/document-qa.mp4",
-    fullDescription: "A document Q&A system built on a fully local RAG pipeline. PDFs are parsed with PyMuPDF using font-size heading detection, chunked, embedded with all-MiniLM-L6-v2, and stored in ChromaDB. Questions retrieve the top-5 chunks and stream responses from Ollama phi3 via SSE.\n\nA Concept Importance Engine scores each term using TF-IDF frequency, distribution across document sections, heading weight, and PageRank over a co-occurrence graph — driving a D3.js topic graph rendered instantly. A background LLM pass handles entity normalization and deduplication, merging refined concepts into the graph without blocking the user.\n\nRuns fully locally. Not hosted publicly due to hardware requirements (RTX 4050, 6GB VRAM).",
+    id: 7,
+    title: "Redpen",
+    description: "Local-first Class 10 maths tutor. Reads handwritten work verbatim, verifies every step symbolically with SymPy, and guides self-repair with counterexample probes without spoiling answers.",
+    image: "/projects/redpen.png",
+    architectureImage: "/projects/redpen-architecture.png",
+    tags: ["Python", "SymPy", "FastAPI", "Ollama", "React", "TypeScript"],
+    github: "https://github.com/Hemanthraj09/Redpen",
+    fullDescription: "Most AI homework tools ignore what a student actually wrote and print a finished solution to copy. Redpen works like a teacher reviewing a notebook: a Class 10 student uploads a photo of a question and their handwritten attempt, confirms or edits the verbatim transcription side-by-side with live KaTeX previews, and lets SymPy verify every step in order to locate the first line that breaks.\n\nSymPy is the sole correctness authority — the local multimodal model (Ollama qwen3.5:4b) never grades maths. Every step transition, reason code, right-triangle/statistics/probability check, counterexample witness, and final-root substitution runs deterministically inside a 3-second bounded worker process, while unparseable or timed-out lines yield an explicit uncertain state rather than a false flag. When a line breaks, Redpen circles it in red ink and guides the student through a reply-driven 5-rung hint ladder (Locate, Concept, Probe, Reframe, Reveal) built around SymPy-computed counterexamples, with least-knowledge prompting and a deterministic leak checker ensuring answers are never spoiled before the final rung.\n\nEverything runs locally on 127.0.0.1 with zero cloud API keys, keeping handwritten photos on-device and degrading gracefully to templated hints if Ollama is offline. Verified with 219 offline pytest tests (including a symbolic-equivalence mutation guard) and exercised across 21 handwritten notebook test cases covering quadratics, cubics, radicals, trigonometry, right-triangle proofs, statistics, and probability.",
     features: [
-      "PDF upload with font-size heading detection (H1/H2/H3)",
-      "Streaming RAG chat via SSE with conversation history",
-      "Topic-aware retrieval re-ranking",
-      "D3.js force-directed topic graph with Core / Supporting / Minor tiers",
-      "4-signal composite importance score (TF-IDF, spread, heading, PageRank)",
-      "Async LLM entity normalization with fullscreen graph view",
-      "On-demand AI document summary"
+      "Verbatim handwriting transcription with side-by-side Confirm/Edit screen, live KaTeX preview, pre-upload photo rotation, and one-click stacked-fraction merging",
+      "Deterministic SymPy verification across one-variable equations, algebraic and trig expressions, right-triangle proofs, statistics, and probability",
+      "First-class uncertain outcome for timeouts, illegible handwriting, or unsupported setup lines so valid work is never falsely flagged",
+      "Animated red-pen circle highlighting the first broken step on a teacher-notebook workspace",
+      "Reply-driven 5-rung hint ladder (R1–R5) with SymPy-generated counterexample probes using small integers or standard angles",
+      "Two-layer anti-spoiler guard combining least-knowledge prompting with a deterministic post-generation leak checker and offline template fallbacks",
+      "Step-by-step repair continuation and final-answer substitution check that catches extraneous roots"
     ],
     techDetails: [
-      "FastAPI + Uvicorn for REST API and SSE streaming",
-      "Ollama phi3 — local LLM, ~12 tok/s on RTX 4050 (6GB VRAM)",
-      "all-MiniLM-L6-v2 for embeddings, ChromaDB for vector search",
-      "scikit-learn TF-IDF + NetworkX PageRank on co-occurrence graph",
-      "PyMuPDF for PDF extraction and heading detection",
-      "D3.js for force-directed graph and bar chart",
-      "Vanilla HTML/CSS/JS frontend"
+      "Python, FastAPI, Uvicorn, and Pydantic v2 serving the API and static frontend on a single local port",
+      "SymPy (solveset, continuous_domain, trigsimp, equals, Rational) running inside a 3-second spawned worker process",
+      "Local Ollama (qwen3.5:4b) isolated behind a single LLM client boundary with strict JSON-schema output and SHA-256 image caching",
+      "Pillow preprocessing with EXIF orientation normalization and 1600 px RGB JPEG downscaling",
+      "React 19, TypeScript, Vite 7, Tailwind CSS, Framer Motion, KaTeX, and bundled local Fontsource fonts",
+      "219 offline pytest tests using FastAPI TestClient and FakeLLM, plus a smoke-test eval harness over 21 handwritten photos"
+    ]
+  },
+  {
+    id: 8,
+    title: "Amazon ML'26",
+    description: "Multi-country business entity resolution for Amazon ML Challenge 2026 (Rank 677). Combines IDF blocking, two-stage LightGBM, a multilingual cross-encoder, and exact expected-F0.5 selection.",
+    image: "/projects/amazon-ml-2026.png",
+    tags: ["Python", "LightGBM", "Cross-Encoder", "RapidFuzz", "Entity Resolution", "NLP"],
+    github: "https://github.com/Hemanthraj09/Genovate-Amazon-ML-26",
+    highlight: "Ranked #677 (Top 1,000 shortlisted) in the Amazon ML Challenge 2026 (72-hour hackathon on Unstop) with a public leaderboard macro F0.5 of 0.984083 — built by Team Genovate (Hemanth Raj, Kushal K V, Ayush Khanuja).",
+    fullDescription: "Built in 72 hours for the Amazon ML Challenge 2026 (25–27 September 2026), this system resolves noisy business records across three identifier-free sources spanning over 10M training and 10M test records. For each deduplicated reference entity in Source 1, the pipeline predicts every matching record from Sources 2 and 3 under macro F0.5 scoring — where precision is weighted twice as much as recall and a single false match on a singleton entity costs a full point. Test also introduces France as an unseen country alongside the US and India, alongside typos, legal-form swaps, DBA aliases, Indic-script transliteration, missing addresses, and look-alike decoys.\n\nOur pipeline runs country-agnostic normalisation (including a 1,347-word Indic transliteration dictionary learned from training pairs), per-country IDF-weighted blocking retrieving the top 12 candidates per record (30M test pairs with 0.9855 validation recall and a 0.9955 oracle ceiling), and a two-stage LightGBM stack: 56 lexical, TF-IDF, core-address, house-number, and ambiguity features in Stage 1 followed by 28 record-margin and sibling-agreement context features in Stage 2. Averaging five model sets trained across test-shaped and anchored-decoy validation worlds, we then fine-tuned intfloat/multilingual-e5-small (118M parameters, MIT) on an RTX 4050 laptop GPU as a cross-encoder over the 1.38M uncertain pairs (tree probabilities in 0.01–0.99), delivering our largest single leaderboard jump (+0.003 F0.5).\n\nDiagnostic analysis showed that test has roughly twice the look-alike decoy density per entity as train and zero orphan records, leading to an anchored-decoy validation world and per-country odds calibration (US/India × 0.35, France × 0.6). Finally, each record is assigned to its highest-probability entity and each entity's match set is selected by maximising exact expected F0.5 via Poisson-binomial dynamic programming — taking our score from a 0.976553 baseline to 0.984083 on the public leaderboard (Rank 677, shortlisted in the Top 1,000 teams).",
+    features: [
+      "Country-agnostic normalisation with learned per-country address maps and a 1,347-word Indic transliteration dictionary covering 96% of test Indic tokens",
+      "IDF-weighted multi-key blocking (name tokens, bigrams, compact names, 4-char prefixes, truncated house numbers, and cross keys) generating 30M test pairs with 0.9955 oracle F0.5",
+      "Two-stage LightGBM architecture combining 56 lexical and address pair features with 28 record-competition and sibling-agreement context features",
+      "Test-shaped and anchored-decoy validation worlds matching test index size and 2× decoy density, ensembled across 5 distinct model sets",
+      "Fine-tuned intfloat/multilingual-e5-small (118M) cross-encoder blended on uncertain pairs (0.01–0.99), lifting leaderboard macro F0.5 by +0.003",
+      "Honest cluster-grouped 4-fold out-of-fold validation (fixing a +0.004 OOF leak) plus diagnostic probes isolating unseen France performance",
+      "Per-country decoy-density odds correction and exact expected-F0.5 prefix selection using Poisson-binomial dynamic programming"
+    ],
+    techDetails: [
+      "Python end-to-end pipeline over Parquet tables, reproducible via run_final.sh within a 16 GB RAM budget",
+      "LightGBM (4-fold cluster-grouped CV) for Stage-1 pair scoring and Stage-2 context stacking across 5 model sets",
+      "intfloat/multilingual-e5-small (MIT, 118M params) fine-tuned on a 6 GB RTX 4050 laptop GPU with frozen word embeddings and OOM guards",
+      "RapidFuzz (ratio, token-sort, token-set, partial, Jaro–Winkler, Levenshtein) and char-3-gram / word TF-IDF cosine similarity",
+      "Logistic-regression probability blending and exact Poisson-binomial dynamic programming for expected-F0.5 set selection",
+      "Zero external data, APIs, or geocoding — compliant with MIT/Apache-2.0 and ≤8B parameter rules"
     ]
   },
   {

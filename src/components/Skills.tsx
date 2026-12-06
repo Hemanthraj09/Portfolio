@@ -39,7 +39,7 @@ const iconMap: Record<string, { Icon: IconType; color: string }> = {
   fastapi: { Icon: SiFastapi, color: "#009688" },
   docker: { Icon: SiDocker, color: "#2496ED" },
   flask: { Icon: SiFlask, color: "#E4E4E7" },
-  pandas: { Icon: SiPandas, color: "#150458" },
+  pandas: { Icon: SiPandas, color: "#8B7CF6" },
   matplotlib: { Icon: BiLineChart, color: "#11557C" },
   seaborn: { Icon: BiLineChart, color: "#4C72B0" },
   tableau: { Icon: SiTableau, color: "#E97627" },

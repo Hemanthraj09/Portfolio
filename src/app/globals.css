@@ -103,3 +103,51 @@ body {
 .animated-underline:hover::after {
   width: 100%;
 }
+
+/* ===== CURSOR-TRACKING SPOTLIGHT CARD ===== */
+.spotlight-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(249, 115, 22, 0.55),
+    rgba(99, 102, 241, 0.35) 40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-opacity);
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(249, 115, 22, 0.085),
+    rgba(99, 102, 241, 0.04) 45%,
+    transparent 70%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 1;
+}

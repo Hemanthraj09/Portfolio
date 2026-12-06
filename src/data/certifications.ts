@@ -5,6 +5,7 @@ export interface Certification {
   issuer: string;
   date: string;
   image: string;
+  thumbnail?: string;
   category: "course" | "hackathon" | "leadership";
 }
 
@@ -16,6 +17,7 @@ export const certifications: Certification[] = [
     issuer: "Nutanix",
     date: "2026",
     image: "/certificates/Nutanix.png",
+    thumbnail: "/certificates/thumbs/Nutanix.jpg",
     category: "course",
   },
   {
@@ -24,6 +26,7 @@ export const certifications: Certification[] = [
     issuer: "CISCO",
     date: "2026",
     image: "/certificates/Cisco.png",
+    thumbnail: "/certificates/thumbs/Cisco.jpg",
     category: "hackathon",
   },
   {
@@ -32,6 +35,7 @@ export const certifications: Certification[] = [
     issuer: "IIT Madras",
     date: "2026",
     image: "/certificates/Visa.png",
+    thumbnail: "/certificates/thumbs/Visa.jpg",
     category: "hackathon",
   },
   // Courses
@@ -41,6 +45,7 @@ export const certifications: Certification[] = [
     issuer: "Amagi Learning Hub",
     date: "2025",
     image: "/certificates/Amagi.jpg",
+    thumbnail: "/certificates/thumbs/Amagi.jpg",
     category: "course",
   },
   {
@@ -49,6 +54,7 @@ export const certifications: Certification[] = [
     issuer: "IBM",
     date: "2026",
     image: "/certificates/IBM.png",
+    thumbnail: "/certificates/thumbs/IBM.jpg",
     category: "course",
   },
   {
@@ -57,6 +63,7 @@ export const certifications: Certification[] = [
     issuer: "Centre for Nano & Soft Matter Sciences",
     date: "2022",
     image: "/certificates/CeNS.jpg",
+    thumbnail: "/certificates/thumbs/CeNS.jpg",
     category: "course",
   },
   {
@@ -65,6 +72,7 @@ export const certifications: Certification[] = [
     issuer: "Simplilearn SkillUP",
     date: "2025",
     image: "/certificates/ML_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/ML_page-0001.jpg",
     category: "course",
   },
   // Hackathon
@@ -74,6 +82,7 @@ export const certifications: Certification[] = [
     issuer: "L'Oréal",
     date: "2025",
     image: "/certificates/LOreal_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/LOreal_page-0001.jpg",
     category: "hackathon",
   },
   // Leadership and Participation
@@ -83,6 +92,7 @@ export const certifications: Certification[] = [
     issuer: "Decode AI",
     date: "2025",
     image: "/certificates/DecodeAI.jpg",
+    thumbnail: "/certificates/thumbs/DecodeAI.jpg",
     category: "leadership",
   },
   {
@@ -91,6 +101,7 @@ export const certifications: Certification[] = [
     issuer: "Phase Shift 2024",
     date: "2024",
     image: "/certificates/Encode-Mania_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/Encode-Mania_page-0001.jpg",
     category: "leadership",
   },
   {
@@ -99,6 +110,7 @@ export const certifications: Certification[] = [
     issuer: "BioGenesis",
     date: "2024",
     image: "/certificates/BioGenesis_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/BioGenesis_page-0001.jpg",
     category: "leadership",
   },
   {
@@ -107,6 +119,7 @@ export const certifications: Certification[] = [
     issuer: "Phase Shift 2025",
     date: "2025",
     image: "/certificates/HemanthRaj_Department_Coordinator_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/HemanthRaj_Department_Coordinator_page-0001.jpg",
     category: "leadership",
   },
   {
@@ -115,6 +128,7 @@ export const certifications: Certification[] = [
     issuer: "UTSAV 2025",
     date: "2025",
     image: "/certificates/SponsorshipPOC_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/SponsorshipPOC_page-0001.jpg",
     category: "leadership",
   },
   {
@@ -123,6 +137,7 @@ export const certifications: Certification[] = [
     issuer: "Phase Shift 2025",
     date: "2025",
     image: "/certificates/HemanthRaj_Sponsorship_POC_(PS)_page-0001.jpg",
+    thumbnail: "/certificates/thumbs/HemanthRaj_Sponsorship_POC_(PS)_page-0001.jpg",
     category: "leadership",
   },
   {
@@ -131,6 +146,7 @@ export const certifications: Certification[] = [
     issuer: "Phase Shift 2024",
     date: "2024",
     image: "/certificates/OCC1.png",
+    thumbnail: "/certificates/thumbs/OCC1.jpg",
     category: "leadership",
   },
   {
@@ -139,6 +155,7 @@ export const certifications: Certification[] = [
     issuer: "Phase Shift 2024",
     date: "2024",
     image: "/certificates/OCC2.png",
+    thumbnail: "/certificates/thumbs/OCC2.jpg",
     category: "leadership",
   },
   {
@@ -147,6 +164,7 @@ export const certifications: Certification[] = [
     issuer: "DSync, BMSCE",
     date: "2024",
     image: "/certificates/Volunteering.png",
+    thumbnail: "/certificates/thumbs/Volunteering.jpg",
     category: "leadership",
   },
 ];

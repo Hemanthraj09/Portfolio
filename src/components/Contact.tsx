@@ -1,7 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Download, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, Github, Linkedin, FileText, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
+import CopyEmailButton from "./CopyEmailButton";
+import { openResumeModal } from "./ResumeModal";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,6 +22,7 @@ export default function Contact() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify(formData),
       });
@@ -64,13 +67,16 @@ export default function Contact() {
 
               {/* Contact Links */}
               <div className="space-y-4">
-                <a
-                  href="mailto:hemanthrajmv@gmail.com"
-                  className="flex items-center gap-3 text-zinc-400 transition-colors hover:text-white"
-                >
-                  <Mail size={18} />
-                  <span>hemanthrajmv@gmail.com</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="mailto:hemanthrajmv@gmail.com"
+                    className="flex items-center gap-3 text-zinc-400 transition-colors hover:text-white"
+                  >
+                    <Mail size={18} />
+                    <span>hemanthrajmv@gmail.com</span>
+                  </a>
+                  <CopyEmailButton compact />
+                </div>
                 <a
                   href="https://github.com/Hemanthraj09"
                   target="_blank"
@@ -89,14 +95,14 @@ export default function Contact() {
                   <Linkedin size={18} />
                   <span>LinkedIn</span>
                 </a>
-                <a
-                  href="/resume.pdf"
-                  download
-                  className="flex items-center gap-3 text-accent transition-colors hover:text-accent-hover"
+                <button
+                  type="button"
+                  onClick={openResumeModal}
+                  className="flex items-center gap-3 text-accent transition-colors hover:text-accent-hover cursor-pointer"
                 >
-                  <Download size={18} />
-                  <span>Download Resume</span>
-                </a>
+                  <FileText size={18} />
+                  <span>Preview &amp; Download Resume</span>
+                </button>
               </div>
             </div>
 
@@ -112,7 +118,10 @@ export default function Contact() {
                     id="name"
                     placeholder="Your name"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => {
+                      if (status !== "idle") setStatus("idle");
+                      setFormData({ ...formData, name: e.target.value });
+                    }}
                     className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-white placeholder-zinc-500 transition-colors focus:border-accent focus:outline-none"
                     required
                   />
@@ -126,7 +135,10 @@ export default function Contact() {
                     id="email"
                     placeholder="your@email.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => {
+                      if (status !== "idle") setStatus("idle");
+                      setFormData({ ...formData, email: e.target.value });
+                    }}
                     className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-white placeholder-zinc-500 transition-colors focus:border-accent focus:outline-none"
                     required
                   />
@@ -140,7 +152,10 @@ export default function Contact() {
                     placeholder="Your message..."
                     rows={5}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => {
+                      if (status !== "idle") setStatus("idle");
+                      setFormData({ ...formData, message: e.target.value });
+                    }}
                     className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-white placeholder-zinc-500 transition-colors focus:border-accent focus:outline-none"
                     required
                   />

@@ -1,17 +1,34 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Github, ExternalLink, Play, Maximize2, X } from "lucide-react";
 import type { Project } from "@/data/projects";
 
+const emptySubscribe = () => () => {};
+
+function getProjectsOrigin(): string {
+  try {
+    return window.sessionStorage.getItem("portfolio_projects_origin") || "/#projects";
+  } catch {
+    return "/#projects";
+  }
+}
+
 interface ProjectClientProps {
   project: Project;
 }
 
 export default function ProjectClient({ project }: ProjectClientProps) {
+  const backHref = useSyncExternalStore(
+    emptySubscribe,
+    getProjectsOrigin,
+    () => "/#projects"
+  );
+
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     alt: string;
@@ -20,15 +37,24 @@ export default function ProjectClient({ project }: ProjectClientProps) {
 
   useEffect(() => {
     if (!lightboxImage) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxImage(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxImage]);
   return (
-    <main className="min-h-screen bg-background pt-24 pb-32">
-      <div className="mx-auto max-w-4xl px-6">
+    <main className="relative min-h-screen pt-24 pb-32">
+      {/* Gradient decorations behind content */}
+      <div className="pointer-events-none fixed right-0 top-1/4 z-0 h-[600px] w-[600px] rounded-full bg-accent/5 blur-[120px]" />
+      <div className="pointer-events-none fixed bottom-1/4 left-0 z-0 h-[400px] w-[400px] rounded-full bg-accent-secondary/5 blur-[100px]" />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-6">
         {/* Back Button */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -37,7 +63,7 @@ export default function ProjectClient({ project }: ProjectClientProps) {
           className="mb-8"
         >
           <Link
-            href="/#projects"
+            href={backHref}
             className="inline-flex items-center gap-2 text-muted transition-colors hover:text-foreground"
           >
             <ArrowLeft size={18} />
@@ -290,7 +316,11 @@ export default function ProjectClient({ project }: ProjectClientProps) {
               <Play size={20} className="text-accent" />
               Video Demo
             </h2>
-            <div className="mx-auto max-w-sm overflow-hidden rounded-2xl border border-card-border bg-card-bg">
+            <div
+              className={`mx-auto overflow-hidden rounded-2xl border border-card-border bg-card-bg ${
+                project.videoOrientation === "portrait" ? "max-w-sm" : "w-full"
+              }`}
+            >
               <video
                 src={project.video}
                 controls
@@ -304,50 +334,53 @@ export default function ProjectClient({ project }: ProjectClientProps) {
         )}
       </div>
 
-      {/* Image Lightbox Modal */}
-      <AnimatePresence>
-        {lightboxImage && (
-          <motion.div
-            key="image-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-            onClick={() => setLightboxImage(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="relative max-h-[92vh] max-w-6xl overflow-auto rounded-2xl border border-card-border bg-zinc-950 p-2"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
+      {/* Image Lightbox Modal (portaled above Navbar) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxImage && (
+              <motion.div
+                key="image-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-label={lightboxImage.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
                 onClick={() => setLightboxImage(null)}
-                className="absolute right-4 top-4 z-10 rounded-full bg-zinc-900/90 p-2 text-white transition-colors hover:bg-zinc-800"
-                aria-label="Close image preview"
               >
-                <X size={18} />
-              </button>
-              <img
-                src={lightboxImage.src}
-                alt={lightboxImage.alt}
-                className="max-h-[84vh] w-auto rounded-xl"
-              />
-              {lightboxImage.caption && (
-                <p className="px-3 py-2 text-center text-sm text-muted">
-                  {lightboxImage.caption}
-                </p>
-              )}
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={{ scale: 0.95, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.95, opacity: 0 }}
+                  className="relative max-h-[92vh] max-w-6xl overflow-auto rounded-2xl border border-card-border bg-zinc-950 p-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxImage(null)}
+                    className="absolute right-4 top-4 z-10 rounded-full bg-zinc-900/90 p-2 text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+                    aria-label="Close image preview"
+                  >
+                    <X size={18} />
+                  </button>
+                  <img
+                    src={lightboxImage.src}
+                    alt={lightboxImage.alt}
+                    className="max-h-[84vh] w-auto rounded-xl"
+                  />
+                  {lightboxImage.caption && (
+                    <p className="px-3 py-2 text-center text-sm text-muted">
+                      {lightboxImage.caption}
+                    </p>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
-
-      {/* Gradient decorations */}
-      <div className="pointer-events-none fixed right-0 top-1/4 -z-10 h-[600px] w-[600px] rounded-full bg-accent/5 blur-[120px]" />
-      <div className="pointer-events-none fixed left-0 bottom-1/4 -z-10 h-[400px] w-[400px] rounded-full bg-accent-secondary/5 blur-[100px]" />
     </main>
   );
 }

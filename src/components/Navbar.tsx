@@ -1,8 +1,9 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { openResumeModal } from "./ResumeModal";
 
 const navLinks = [
   { name: "Skills", href: "#skills" },
@@ -43,32 +44,35 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <a
-              href="/resume.pdf"
-              download
-              className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-black transition-all hover:bg-accent-hover"
+            <button
+              type="button"
+              onClick={openResumeModal}
+              className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-black transition-all hover:bg-accent-hover cursor-pointer"
             >
-              <Download size={14} />
+              <FileText size={14} />
               Resume
-            </a>
+            </button>
           </div>
 
           {/* Mobile: Resume button always visible */}
           <div className="flex items-center gap-4 md:hidden">
-            <a
-              href="/resume.pdf"
-              download
-              className="flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-black transition-all hover:bg-accent-hover"
+            <button
+              type="button"
+              onClick={openResumeModal}
+              className="flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-black transition-all hover:bg-accent-hover cursor-pointer"
             >
-              <Download size={14} />
+              <FileText size={14} />
               Resume
-            </a>
+            </button>
             
             {/* Mobile menu toggle */}
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="text-muted hover:text-foreground transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -79,6 +83,7 @@ export default function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
+              id="mobile-nav-menu"
               key="mobile-menu"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}

@@ -30,7 +30,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="flex flex-col items-center justify-between gap-4 text-sm text-zinc-500 md:flex-row"
             >
-              <p>© {new Date().getFullYear()} Hemanth Raj</p>
+              <p suppressHydrationWarning>© {new Date().getFullYear()} Hemanth Raj</p>
               <a
                 href="https://github.com/Hemanthraj09"
                 target="_blank"

@@ -18,6 +18,7 @@ export interface Project {
   live?: string;
   liveLabel?: string; // Button text for the live link (defaults to "Live Demo")
   video?: string;
+  videoOrientation?: "portrait" | "landscape";
   fullDescription?: string;
   highlight?: string;
   features?: string[];
@@ -134,6 +135,7 @@ export const projects: Project[] = [
     live: "https://github.com/Hemanthraj09/Tether/releases/latest",
     liveLabel: "Download APK",
     video: "/projects/videos/Tether-demo.mp4",
+    videoOrientation: "portrait",
     fullDescription: "Tether is a social accountability app built for people who work better with a little competition.\n\nCreate a group of up to six friends, pick a goal (study, coding, gym, reading, work, or habits), and show up every day. Log what you did, build your streak, and watch the leaderboard tell the truth about who's actually putting in the work.\n\nBack a log with a photo and let your friends approve it or call it out. Compare what you said you'd do this week with what you actually did. In coding groups, LeetCode solves sync on their own and count toward streaks and rankings.\n\nNudge friends who've gone quiet. Run focused sessions with the built-in timer. Watch your heatmap fill up, one logged day at a time.\n\nNo noise. Just you, your crew, and the grind.",
     features: [
       "Real-time leaderboard (Today / This Week) that resets daily at midnight",

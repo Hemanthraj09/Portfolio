@@ -74,14 +74,14 @@ export default function ResumeModal() {
                     Hemanth Raj — Resume
                   </h3>
                   <p className="font-mono text-[11px] text-zinc-400">
-                    resume.pdf
+                    HemanthRaj.pdf
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <a
-                  href="/resume.pdf"
+                  href="/HemanthRaj.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
@@ -90,8 +90,8 @@ export default function ResumeModal() {
                   <span className="hidden sm:inline">New Tab</span>
                 </a>
                 <a
-                  href="/resume.pdf"
-                  download
+                  href="/HemanthRaj.pdf"
+                  download="HemanthRaj.pdf"
                   className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-accent-hover"
                 >
                   <Download size={13} />
@@ -111,14 +111,14 @@ export default function ResumeModal() {
             {/* PDF Preview Frame */}
             <div className="relative flex-1 bg-zinc-950">
               <iframe
-                src="/resume.pdf#view=FitH"
+                src="/HemanthRaj.pdf#view=FitH"
                 title="Hemanth Raj Resume PDF"
                 className="h-full w-full border-0"
               />
               {/* Mobile helper footer in case mobile browser restricts inline PDF iframes */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 sm:hidden">
                 <a
-                  href="/resume.pdf"
+                  href="/HemanthRaj.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900/95 px-4 py-2 text-xs font-medium text-white shadow-lg"

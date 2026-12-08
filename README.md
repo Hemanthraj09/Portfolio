@@ -24,7 +24,7 @@ Most content lives in `src/data/`, so updates rarely need component changes.
 | Projects | `src/data/projects.ts` | `id` is used in the URL (`/projects/<id>`). The 4 home-page featured projects (2×2 rows with hover-expanding details) are configured by `id` in `FEATURED_ROWS` in `src/components/Projects.tsx`. Set `liveLabel` to customize the live-link button text and `videoOrientation: "portrait"` for vertical phone demos. |
 | Certifications | `src/data/certifications.ts` | The first 3 entries are featured on the home page. `category` drives the filter tabs on `/certifications`. `thumbnail` points to lightweight card previews in `public/certificates/thumbs/` while `image` opens full resolution in the modal. |
 | Skills | `src/data/skills.ts` | Each skill's `icon` key maps to an icon in `iconMap` in `src/components/Skills.tsx`; unmapped keys render as text-only chips. |
-| Resume | `public/resume.pdf` | Replace this file — the in-page `ResumeModal` preview and download links read from it. |
+| Resume | `public/HemanthRaj.pdf` | Replace this file — the in-page `ResumeModal` preview and download links read from it. |
 | Images & videos | `public/projects/`, `public/certificates/` | Referenced by path from the data files. |
 
 ## Project structure

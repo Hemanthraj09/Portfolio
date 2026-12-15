@@ -10,15 +10,15 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
-  // Featured (first 3 appear on homepage): Nutanix, Cisco, VISA Hackathon
+  // Featured (first 3 appear on homepage): HackerRank Orchestrate, Cisco, VISA Hackathon
   {
-    id: 17,
-    title: "Nutanix Certified Associate 6",
-    issuer: "Nutanix",
+    id: 19,
+    title: "HackerRank Orchestrate",
+    issuer: "HackerRank",
     date: "2026",
-    image: "/certificates/Nutanix.png",
-    thumbnail: "/certificates/thumbs/Nutanix.jpg",
-    category: "course",
+    image: "/certificates/HackerRank-Orchestrate.jpg",
+    thumbnail: "/certificates/thumbs/HackerRank-Orchestrate.jpg",
+    category: "hackathon",
   },
   {
     id: 18,
@@ -39,6 +39,15 @@ export const certifications: Certification[] = [
     category: "hackathon",
   },
   // Courses
+  {
+    id: 17,
+    title: "Nutanix Certified Associate 6",
+    issuer: "Nutanix",
+    date: "2026",
+    image: "/certificates/Nutanix.png",
+    thumbnail: "/certificates/thumbs/Nutanix.jpg",
+    category: "course",
+  },
   {
     id: 1,
     title: "Amagi Media Technology",

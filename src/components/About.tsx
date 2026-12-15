@@ -16,7 +16,7 @@ import {
 const HACKATHONS = [
   {
     organizer: "HackerRank · Dec 2026 AI Agent Challenge",
-    badge: "Rank #240",
+    badge: "Rank #289 / 4,459",
     title: "HackerRank Orchestrate",
     description:
       "Built a hybrid tool-loop AI agent and independent evaluator allocating ad budgets across 30 client campaigns (500 scored requests) — combining cutoff-safe SQLite ledgers, A/B test analysis, multimodal VLM creative inspection, exact constraint optimization, and in-loop verifier self-repair (0/500 failures).",

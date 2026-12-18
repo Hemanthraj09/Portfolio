@@ -39,13 +39,13 @@ const FEATURED_ROWS: [FeaturedItemConfig[], FeaturedItemConfig[]] = [
   ],
   [
     {
-      id: 8, // Amazon ML'26
-      badge: "Rank #677 · Top 1K",
-      metrics: ["0.9841 F0.5", "10M+ records", "E5 Cross-Encoder"],
+      id: 2, // YouTube Data Analytics
+      badge: "4.26M+ Records",
+      metrics: ["5.5 GB Parquet", "1.6% 1d Error", "0.81 ROC-AUC"],
       highlights: [
-        "Multi-country entity resolution across US, India & unseen France.",
-        "IDF blocking + 2-stage LightGBM + multilingual-e5 cross-encoder.",
-        "Exact Poisson-binomial DP selection for expected macro F0.5.",
+        "PySpark ETL turns 5.5 GB (113 countries) into exact Parquet metrics.",
+        "4-tab Streamlit dashboard with deduplicated views & click filters.",
+        "Spark MLlib forecasts 1–3d view growth & persistence with 90% bands.",
       ],
     },
     {

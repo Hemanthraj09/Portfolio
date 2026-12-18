@@ -167,6 +167,7 @@ export const projects: Project[] = [
     architectureImage: "/projects/redpen-architecture.png",
     tags: ["Python", "SymPy", "FastAPI", "Ollama", "React", "TypeScript"],
     github: "https://github.com/Hemanthraj09/Redpen",
+    highlight: "Built as a buildathon project for Seekho — a local-first Class 10 maths tutor that verifies handwritten steps symbolically and guides self-repair without spoiling answers.",
     fullDescription: "Most AI homework tools ignore what a student actually wrote and print a finished solution to copy. Redpen works like a teacher reviewing a notebook: a Class 10 student uploads a photo of a question and their handwritten attempt, confirms or edits the verbatim transcription side-by-side with live KaTeX previews, and lets SymPy verify every step in order to locate the first line that breaks.\n\nSymPy is the sole correctness authority — the local multimodal model (Ollama qwen3.5:4b) never grades maths. Every step transition, reason code, right-triangle/statistics/probability check, counterexample witness, and final-root substitution runs deterministically inside a 3-second bounded worker process, while unparseable or timed-out lines yield an explicit uncertain state rather than a false flag. When a line breaks, Redpen circles it in red ink and guides the student through a reply-driven 5-rung hint ladder (Locate, Concept, Probe, Reframe, Reveal) built around SymPy-computed counterexamples, with least-knowledge prompting and a deterministic leak checker ensuring answers are never spoiled before the final rung.\n\nEverything runs locally on 127.0.0.1 with zero cloud API keys, keeping handwritten photos on-device and degrading gracefully to templated hints if Ollama is offline. Verified with 219 offline pytest tests (including a symbolic-equivalence mutation guard) and exercised across 21 handwritten notebook test cases covering quadratics, cubics, radicals, trigonometry, right-triangle proofs, statistics, and probability.",
     features: [
       "Verbatim handwriting transcription with side-by-side Confirm/Edit screen, live KaTeX preview, pre-upload photo rotation, and one-click stacked-fraction merging",
@@ -216,31 +217,29 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "YouTube Data Analytics",
-    description: "Big Data analytics dashboard analyzing YouTube trending patterns across 113 countries using Apache Spark for processing 5.5GB+ dataset with 10M+ records.",
+    description: "Big Data pipeline and interactive dashboard analyzing 4.26M+ YouTube trending records (5.5 GB) across 113 countries with Apache Spark, Parquet, and Spark MLlib view forecasting.",
     image: "/projects/youtube-analytics.png",
-    tags: ["Python", "PySpark", "Streamlit", "Big Data", "Plotly"],
-    github: "https://github.com/Hemanthraj09/Youtube-data-Analytics.git",
-    live: "https://hemanthraj09-youtube-data-analytics-app-qehdde.streamlit.app/",
+    tags: ["Python", "PySpark", "Spark MLlib", "Streamlit", "Parquet", "Plotly"],
+    github: "https://github.com/Hemanthraj09/Youtube-data-Analytics",
+    live: "https://hemanthraj09-youtube-data-analytics.streamlit.app",
     video: "/projects/videos/youtube-analytics.mp4",
-    fullDescription: "A comprehensive Big Data Analytics dashboard built with Streamlit that analyzes YouTube trending video patterns across 113 countries. Due to the massive dataset size (5.5GB+, 10M+ records), Apache Spark (PySpark) was used for distributed data processing, efficient sampling, and large-scale aggregations. The application visualizes key insights about video performance, engagement metrics, and regional trending patterns through interactive charts and graphs.",
+    fullDescription: "Trending YouTube datasets at scale are surprisingly tricky to analyze honestly. The raw dataset spans 5.5 GB and 4.26M+ trending entries across 113 countries (Oct 2023 – Nov 2025), which is too large for a normal web app to load directly — and naive shortcuts cause misleading numbers, like double-counting a viral video's views in every country it trends in or letting global hits drown out local trends. The goal was to build a fast, accurate dashboard over the full dataset and add a reliable way to forecast how trending videos will perform over the next 1 to 3 days.\n\nI built an Apache Spark (PySpark) pipeline that cleans the full 5.5 GB dataset into Parquet in a single pass and pre-computes exact country, language, rank, and channel metrics, paired with a balanced 50K-row sample for instant cross-filtering in Streamlit. Views are deduplicated per unique video, regional language tags (like en-US, en-GB, and en-IN) can be grouped cleanly, and users can compare global reach against local-only performance. On top of that, I built a Spark MLlib forecasting pipeline trained strictly on past data to predict both whether a video stays trending and how many views it will gain next.\n\nThe result is a 4-tab interactive dashboard backed by exact 4.26M-record metrics and zero corrupt or duplicate rows. On unseen future test dates, the Spark MLlib models cut 1-day median view-count error from 9.6% (no-change baseline) down to 1.6% and 3-day error from 20.5% down to ~4%, predict whether a video stays trending at 0.81 ROC-AUC, and surface 90% confidence intervals alongside an interactive Forecast Explorer — all verified by 11 automated tests.",
     features: [
-      "Interactive filtering by country and language",
-      "Real-time data visualization with interactive charts",
-      "Analysis of video engagement metrics (views, likes, comments, engagement rate)",
-      "Geographic distribution analysis across 113 countries",
-      "Language-wise content pattern identification",
-      "Top performing channels analysis",
-      "Auto-generated key insights (top region, dominant language, highest engagement)",
-      "Trending activity over time visualization",
-      "Noise reduction with minimum threshold filtering"
+      "Processes 5.5 GB (4.26M+ trending records) in PySpark into Parquet, showing exact full-dataset totals by default and switching to a balanced 50K-row sample when filtering",
+      "Interactive world map and country rankings with click-to-filter charts, side-by-side region comparison, and metrics that separate global viral hits from local trends",
+      "Language and daily rank-tier breakdowns with a toggle to group regional locales (en-US, en-GB, en-IN → English) and compare #1 hits against lower ranks",
+      "Deduplicated top videos and channels leaderboards with search, clickable YouTube links, monthly trend charts, shareable filter URLs, and CSV download",
+      "1-day and 3-day Spark MLlib view-growth forecasting comparing Random Forest and Gradient Boosted Trees (1.6% median error at 1 day, ~4% at 3 days)",
+      "Trending persistence classifier predicting whether a video stays on the chart 1–3 days ahead (0.81 ROC-AUC)",
+      "Interactive Forecast Explorer with 90% confidence bands, top feature drivers, and error breakdowns on unseen future dates"
     ],
     techDetails: [
-      "Apache Spark (PySpark) for distributed Big Data processing",
-      "Streamlit for web application framework",
-      "Pandas & NumPy for data manipulation and analysis",
-      "Plotly for interactive visualizations",
-      "Python for backend processing",
-      "Deployed on Streamlit Cloud"
+      "Apache Spark (PySpark) and Parquet for 5.5 GB ingestion, cleaning, and full-dataset aggregations",
+      "Spark MLlib (Random Forest and Gradient Boosted Trees) for view-growth forecasting and trending persistence",
+      "Time-ordered train/calibration/test splits with leakage-free features and 90% confidence intervals",
+      "Streamlit and Plotly for the 4-tab interactive dark-theme dashboard with click-to-filter charts",
+      "Pandas and NumPy for interactive sample filtering and transformations",
+      "PyTest suite (11 tests) checking data cleaning, view deduplication, zero future leakage, and app rendering"
     ]
   },
   {
